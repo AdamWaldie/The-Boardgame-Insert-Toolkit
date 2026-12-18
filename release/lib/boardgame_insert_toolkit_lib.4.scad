@@ -1,6 +1,6 @@
 /*
  * The Boardgame Insert Toolkit - Library File
- * Version: 4.18.1
+ * Version: 4.18.2
  *
  * A parametric system for creating custom board game inserts and organizers
  * https://github.com/dppdppd/The-Boardgame-Insert-Toolkit
@@ -49,7 +49,7 @@
 
 
 // Version information
-VERSION = "4.18.1";
+VERSION = "4.18.2";
 COPYRIGHT_INFO = "\tThe Boardgame Insert Toolkit\n\thttps://github.com/dppdppd/The-Boardgame-Insert-Toolkit\n\n\tCopyright 2020 Ido Magal\n\tCreative Commons - Attribution - Non-Commercial - Share Alike.\n\thttps://creativecommons.org/licenses/by-nc-sa/4.0/legalcode";
 
 // Resolution settings
@@ -1740,7 +1740,7 @@ function __component_has_divider_rails( comp ) =
     __feature_divider_rails_enabled( __component_dividers( comp ) );
 
 function __box_physical_auto_size_values_ok( box, i = 0 ) =
-    i >= len( box ) ? true :
+    !is_list( box ) || i >= len( box ) ? true :
     (
         __is_box_feature_entry( box[i] ) ?
             __component_physical_values_ok( box[i] ) &&
@@ -4953,15 +4953,20 @@ module Make(DATA = DATA, print_groups = undef)
     }
 
     // Validate all elements when validation is enabled.
+    // Ranges use an explicit step: OpenSCAD reverses [ 0 : -1 ] into [ -1 : 0 ], so an empty
+    // data array visited element -1 (undef) and recursed until it hit the recursion limit.
     if ( $g_validate_keys_b )
     {
-        for ( vi = [ 0 : __num_elements() - 1 ] )
+        if ( __num_elements() == 0 )
+            echo( "BGSD_WARNING: [code=BIT-EMPTY]: data contains no OBJECT_BOX, OBJECT_SPACER or OBJECT_DIVIDERS entries, so there is nothing to make." );
+
+        for ( vi = [ 0 : 1 : __num_elements() - 1 ] )
         {
             __ValidateElement( __element( vi ), __element_name( vi ), __type_at( vi ) );
         }
     }
 
-    for( i = [ 0: __num_elements() - 1 ] )
+    for( i = [ 0 : 1 : __num_elements() - 1 ] )
     {
         element = __element( i );
 
