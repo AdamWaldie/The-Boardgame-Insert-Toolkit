@@ -28,6 +28,7 @@
 - Physical validation first slice added under `G_VALIDATE_KEYS_B`: thin walls/details, component bounds/height, component footprint overlap, and thin divider warnings.
 - LLM-friendly design workflow added via `llms.txt`, `.github/copilot-instructions.md`, `docs/llm/`, a generated-design validation script, and a short README prompt for AI chats.
 - `v4.2.0` published with generated `FTR_DIVIDERS`, divider print controls, BGSD diagnostic formatting, and sliding-lid fixes.
+- `Make()` on a data array with no objects now emits one `BIT-EMPTY` warning instead of failing with "Recursion detected calling function 'is_list'" (element loops use a stepped range so OpenSCAD no longer reverses `[ 0 : -1 ]`); covered by `tests/v4/scad/test_data_empty.scad`. `scripts/validate-design.sh` and `scripts/package-release.sh` are committed executable, as the docs invoke them with `./`.
 - `v4.2.1` published with BGSD-compatible physical validation diagnostic prefixes.
 - `v4.3.0` published with bay-based divider layout keys, optional rails, refined print/preview placement, and 1600x1200 test render defaults.
 - `v4.3.1` published with `DIV_RAIL_SIZE_XYZ` Z defaulting to `MAX`, frame/tab sizing fixes, and divider validation cleanup.
